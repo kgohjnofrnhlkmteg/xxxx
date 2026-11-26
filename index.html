@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Для тебя ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;               /* на телефоне — без прокрутки */
+    background: linear-gradient(160deg, #2b1237 0%, #5a1c44 45%, #8a2350 100%);
+    color: #fff;
+    user-select: none;
+  }
+
+  /* лепестки — реже и мельче, чем на десктопе */
+  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+  .petal {
+    position: absolute; top: -10vh;
+    width: 10px; height: 10px;
+    background: radial-gradient(circle at 30% 30%, #ff7a9c, #e6395f);
+    border-radius: 60% 40% 60% 40%;
+    opacity: 0.75;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+  }
+
+  .stage {
+    position: relative; z-index: 2;
+    height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 22px; text-align: center;
+    padding: 0 18px;
+  }
+
+  .glow {
+    position: absolute;
+    width: min(56vw, 360px); height: min(56vw, 360px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,122,156,.4), rgba(255,77,122,.16) 45%, transparent 70%);
+    animation: breathe 4.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1);   opacity: .85; }
+    50%      { transform: scale(1.16); opacity: 1; }
+  }
+
+  /* СЕРДЦЕ: масштабируется под экран телефона */
+  .heart {
+    position: relative;
+    width: min(72vw, 250px);
+    height: calc(min(72vw, 250px) * 0.92);   /* пропорция сердца */
+    animation: pulse 1.6s ease-in-out infinite;
+    z-index: 3;
+  }
+  .heart::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, #ff8fb0, #ff4d7a);
+    clip-path: path("M125,215 C78,178 30,128 30,80 C30,30 88,20 125,58 C162,20 220,30 220,80 C220,128 172,178 125,215 Z");
+    box-shadow: 0 8px 30px rgba(255,77,122,.55);
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+  }
+
+  /* «плавание» — через margin, не через transform (не ломает pulse) */
+  .heart-wrap {
+    position: relative;
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  @keyframes float {
+    0%   { margin-top: 0; }
+    100% { margin-top: -12px; }
+  }
+
+  .heart-shadow {
+    position: absolute; bottom: -16px; left: 50%;
+    transform: translateX(-50%);
+    width: min(60vw, 170px); height: 30px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,77,122,.5), transparent 70%);
+    animation: shadowpulse 1.6s ease-in-out infinite;
+    pointer-events: none; z-index: 2;
+  }
+  @keyframes shadowpulse {
+    0%, 100% { transform: translateX(-50%) scale(1);   opacity: .7; }
+    50%      { transform: translateX(-50%) scale(1.3);  opacity: 1; }
+  }
+
+  .text {
+    position: relative; z-index: 3;
+    font-size: clamp(20px, 5vw, 30px); font-weight: 600;
+    letter-spacing: 1px; line-height: 1.5;
+    text-shadow: 0 4px 20px rgba(0,0,0,.45);
+  }
+  .text .name { color: #ffd6a5; font-weight: 700; }
+
+  .sub {
+    position: relative; z-index: 3;
+    font-size: clamp(13px, 3vw, 17px); color: #ffe3ed;
+    opacity: .92; letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  /* звёздочки — компактнее на телефоне */
+  .spark { position: fixed; width: 5px; height: 5px; border-radius: 50%;
+    background: #ffd6a5; box-shadow: 0 0 10px #ffd6a5;
+    animation: spark 2.6s ease-in-out infinite; pointer-events: none; z-index: 3; }
+  .s1 { top: 6%; left: 5%;  animation-delay: 0s; }
+  .s2 { top: 10%; right: 5%; animation-delay: .6s; }
+  .s3 { bottom: 8%; left: 6%;  animation-delay: 1.2s; }
+  .s4 { bottom: 12%; right: 5%; animation-delay: 1.8s; }
+  @keyframes spark {
+    0%, 100% { opacity: .18; transform: scale(.7); }
+    50%      { opacity: 1;  transform: scale(1.3); }
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="petals" id="petals"></div>
+  <div class="spark s1"></div><div class="spark s2"></div>
+  <div class="spark s3"></div><div class="spark s4"></div>
+
+  <main class="stage">
+    <div class="heart-wrap">
+      <div class="heart"></div>
+      <div class="heart-shadow"></div>
+    </div>
+    <div class="text">Для <span class="name">тебя</span>,<br>с любовью навсегда</div>
+    <div class="sub">Я тебя безумно люблю киса ❤️</div>
+  </main>
+
+<script>
+  const petals = document.getElementById("petals");
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement("div");
+    p.className = "petal";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.width = (6 + Math.random() * 10) + "px";
+    p.style.height = p.style.width;
+    p.style.animationDuration = (7 + Math.random() * 9) + "s";
+    p.style.animationDelay = (Math.random() * 9) + "s";
+    petals.appendChild(p);
+  }
+  const q = new URLSearchParams(location.search);
+  const name = q.get("name");
+  if (name) { const el = document.querySelector(".name"); if (el) el.textContent = name; }
+</script>
+</body>
+</html>
